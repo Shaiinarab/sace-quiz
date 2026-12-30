@@ -1,0 +1,18 @@
+[
+  { "id": "int-core-1", "domain_id": "core", "prompt_fa": "ساختن یک پروژهٔ کوچک را از صفر تا اجرا دوست دارم.", "active": true },
+  { "id": "int-core-2", "domain_id": "core", "prompt_fa": "دوست دارم کد دیگری را بخوانم و باگش را پیدا کنم.", "active": true },
+  { "id": "int-design-1", "domain_id": "design", "prompt_fa": "دوست دارم تصمیم بگیرم یک قابلیت چه شکلی باشد تا کاربر راحت‌تر باشد.", "active": true },
+  { "id": "int-design-2", "domain_id": "design", "prompt_fa": "دوست دارم دربارهٔ معماری یک سامانه فکر کنم و گزینه‌ها را بسنجم.", "active": true },
+  { "id": "int-algo-1", "domain_id": "algo", "prompt_fa": "دوست دارم برای یک مسئله راه‌حلی پیدا کنم که سریع‌تر از راه‌حل ساده کار کند.", "active": true },
+  { "id": "int-algo-2", "domain_id": "algo", "prompt_fa": "دوست دارم بفهمم چرا یک الگوریتم همیشه درست کار می‌کند.", "active": true },
+  { "id": "int-data_ai-1", "domain_id": "data_ai", "prompt_fa": "دوست دارم از یک مجموعه‌دادهٔ واقعی یک نتیجهٔ قابل‌استفاده دربیاورم.", "active": true },
+  { "id": "int-data_ai-2", "domain_id": "data_ai", "prompt_fa": "دوست دارم مدلی بسازم که برای ورودی جدید پیش‌بینی کند.", "active": true },
+  { "id": "int-systems-1", "domain_id": "systems", "prompt_fa": "دوست دارم بفهمم یک درخواست شبکه از لحظهٔ ارسال تا پاسخ چه مسیری طی می‌کند.", "active": true },
+  { "id": "int-systems-2", "domain_id": "systems", "prompt_fa": "دوست دارم یک سرور لینوکسی را راه‌اندازی و نگهداری کنم.", "active": true },
+  { "id": "int-security-1", "domain_id": "security", "prompt_fa": "دوست دارم دنبال حفره‌های امنیتی در یک وب‌اپ بگردم.", "active": true },
+  { "id": "int-security-2", "domain_id": "security", "prompt_fa": "دوست دارم بفهمم رمزنگاری و احراز هویت چطور کار می‌کنند.", "active": true },
+  { "id": "int-embedded-1", "domain_id": "embedded", "prompt_fa": "دوست دارم کدی بنویسم که یک حسگر واقعی را بخواند و چراغ یا موتور را کنترل کند.", "active": true },
+  { "id": "int-embedded-2", "domain_id": "embedded", "prompt_fa": "دوست دارم بدانم سخت‌افزار و کد چطور با هم کار می‌کنند.", "active": true },
+  { "id": "int-research-1", "domain_id": "research", "prompt_fa": "دوست دارم یک مقالهٔ علمی بخوانم و خلاصه‌اش را برای دیگران بنویسم.", "active": true },
+  { "id": "int-research-2", "domain_id": "research", "prompt_fa": "دوست دارم در یک پروژهٔ متن‌باز مشارکت کنم و بازخورد بدهم.", "active": true }
+]

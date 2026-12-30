@@ -1,8 +1,7 @@
 node_modules/
+dist/
+.vercel/
+.wrangler/
 .env
-.env.*
-*.key
-*.pem
-.clasp.json
-.clasprc.json
-.DS_Store
+.dev.vars
+*.log

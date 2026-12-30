@@ -1,0 +1,111 @@
+[
+  {
+    "id": "core",
+    "label_fa": "برنامه‌نویسی و مهندسی نرم‌افزار",
+    "label_en": "Programming & SE practice",
+    "description_fa": "خواندن و اجرای کد، ساختار داده، گیت، تست و اشکال‌زدایی",
+    "roadmap_links": [
+      { "label": "کارگاه ساخت نرم‌افزار", "url": "https://shaiinarab.github.io/sace-roadmap-software-engineering/" }
+    ],
+    "starter_project_fa": "یک ابزار خط فرمان بساز که یک فایل CSV را بخواند، خلاصه‌اش را چاپ کند و تست و README داشته باشد.",
+    "cs2023_refs": ["SDF", "SE"],
+    "swebok_refs": ["Construction", "Testing", "Configuration Management"],
+    "active": true
+  },
+  {
+    "id": "design",
+    "label_fa": "طراحی، محصول و تجربهٔ کاربر",
+    "label_en": "Design, product & HCI",
+    "description_fa": "نیازها، معماری، تجربهٔ کاربری و تصمیم‌های طراحی",
+    "roadmap_links": [
+      { "label": "کارگاه ساخت نرم‌افزار", "url": "https://shaiinarab.github.io/sace-roadmap-software-engineering/" }
+    ],
+    "starter_project_fa": "یک فرم واقعی را بازطراحی کن و در یک صفحه تصمیم‌ها و هزینه‌های هر انتخاب را توضیح بده.",
+    "cs2023_refs": ["SE", "HCI", "SEP"],
+    "swebok_refs": ["Requirements", "Architecture", "Design", "Quality", "Professional Practice"],
+    "active": true
+  },
+  {
+    "id": "algo",
+    "label_fa": "الگوریتم‌ها و مبانی نظری",
+    "label_en": "Algorithms & theory",
+    "description_fa": "پیچیدگی، الگوریتم، ریاضیات گسسته و منطق",
+    "roadmap_links": [
+      { "label": "کارگاه ساخت نرم‌افزار", "url": "https://shaiinarab.github.io/sace-roadmap-software-engineering/" },
+      { "label": "پژوهشگر", "url": "https://shaiinarab.github.io/sace-roadmap-research/" }
+    ],
+    "starter_project_fa": "دو راه‌حل برای یک مسئله بنویس و تعداد عملیات‌شان را روی ورودی‌های مختلف مقایسه کن.",
+    "cs2023_refs": ["AL", "MSF", "FPL"],
+    "swebok_refs": ["Computing Foundations", "Mathematical Foundations"],
+    "active": true
+  },
+  {
+    "id": "data_ai",
+    "label_fa": "داده و هوش مصنوعی",
+    "label_en": "Data & AI",
+    "description_fa": "پایگاه داده، خط لولهٔ داده و مبانی یادگیری ماشین",
+    "roadmap_links": [
+      { "label": "داده و SQL", "url": "https://shaiinarab.github.io/sace-roadmap-data/" },
+      { "label": "هوش مصنوعی", "url": "https://shaiinarab.github.io/sace-roadmap-ai/" }
+    ],
+    "starter_project_fa": "یک دادهٔ باز کوچک را در SQLite بریز، سه پرس‌وجو بنویس و یک نمودار درست بکش.",
+    "cs2023_refs": ["DM", "AI"],
+    "swebok_refs": [],
+    "active": true
+  },
+  {
+    "id": "systems",
+    "label_fa": "سیستم‌ها و زیرساخت",
+    "label_en": "Systems & infrastructure",
+    "description_fa": "سیستم عامل، شبکه، لینوکس، ابر و دواپس",
+    "roadmap_links": [
+      { "label": "لینوکس", "url": "https://shaiinarab.github.io/sace-roadmap-linux/" },
+      { "label": "شبکه", "url": "https://shaiinarab.github.io/sace-roadmap-networking/" },
+      { "label": "ابر و زیرساخت", "url": "https://shaiinarab.github.io/sace-roadmap-cloud/" }
+    ],
+    "starter_project_fa": "یک درخواست واقعی را با curl -v دنبال کن و هر هدر را در یک یادداشت توضیح بده.",
+    "cs2023_refs": ["OS", "NC", "PDC", "SF"],
+    "swebok_refs": ["Operations", "Computing Foundations"],
+    "active": true
+  },
+  {
+    "id": "security",
+    "label_fa": "امنیت و حریم خصوصی",
+    "label_en": "Security & privacy",
+    "description_fa": "امنیت وب و برنامه، احراز هویت و مبانی رمزنگاری",
+    "roadmap_links": [
+      { "label": "عملیات ویژه", "url": "https://shaiinarab.github.io/sace-roadmap-special-ops/" },
+      { "label": "CTF", "url": "https://shaiinarab.github.io/sace-roadmap-ctf/" }
+    ],
+    "starter_project_fa": "در یک پروژهٔ متن‌باز کوچک، مسیرهای ورود و احراز هویت را برای سه اشتباه رایج بررسی و یادداشت کن.",
+    "cs2023_refs": ["SEC"],
+    "swebok_refs": ["Software Security"],
+    "active": true
+  },
+  {
+    "id": "embedded",
+    "label_fa": "سیستم‌های نهفته و رباتیک",
+    "label_en": "Embedded & robotics",
+    "description_fa": "کدنویسی سطح پایین، میکروکنترلر، حسگر و اینترنت اشیا",
+    "roadmap_links": [
+      { "label": "اینترنت اشیا و رباتیک", "url": "https://shaiinarab.github.io/sace-roadmap-iot-robotics/" }
+    ],
+    "starter_project_fa": "مقدار یک حسگر (واقعی یا شبیه‌سازی‌شده) را با زمان بخوان و در فایل ثبت کن.",
+    "cs2023_refs": ["SPD"],
+    "swebok_refs": ["Construction", "Engineering Foundations"],
+    "active": true
+  },
+  {
+    "id": "research",
+    "label_fa": "پژوهش، متن‌باز و ارتباطات",
+    "label_en": "Research, open source & communication",
+    "description_fa": "خواندن مقاله، نوشتن، مستندسازی و همکاری متن‌باز",
+    "roadmap_links": [
+      { "label": "پژوهشگر", "url": "https://shaiinarab.github.io/sace-roadmap-research/" }
+    ],
+    "starter_project_fa": "چکیدهٔ یک مقالهٔ مرتبط را بخوان و در ۲۰۰ کلمه خلاصه کن و دو پرسش بنویس.",
+    "cs2023_refs": ["SEP"],
+    "swebok_refs": ["Professional Practice", "Economics"],
+    "active": true
+  }
+]

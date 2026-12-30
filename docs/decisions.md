@@ -17,7 +17,24 @@ Format: one row per decision. Date = 2026-12-31 unless noted. Status: `accepted`
 | D-010 | **Persian-first, RTL** learner UI; maintainer docs in English; code snippets isolated LTR. | accepted | Target students are at SACE/Zand; mathquiz already Persian-first; RTL audit remains a known gap there. |
 | D-011 | **Anonymous by default**; no name/email required; optional contact column only; k ≥ 5 in public aggregates; retention set before pilot. | proposed | Privacy and low friction; small cohorts make free text + year identifying. |
 | D-012 | Store every served skill answer as a row (not just totals) with `bank_version`, `difficulty`, `target_before/after`, `time_ms`. | accepted | Needed to recalibrate difficulty, compute item stats, and move to Elo/IRT later (research 02 §4; data model). |
-| D-013 | MVP front end is a plain-JS single-page app served by HtmlService, mobile-first, no framework/build step. | proposed | Small payload, mobile networks, no toolchain inside Apps Script; can move to static hosting later. |
+| D-013 | MVP front end is a plain-JS single-page app served by HtmlService, mobile-first, no framework/build step. | superseded by D-014 | Small payload, mobile networks, no toolchain inside Apps Script; can move to static hosting later. |
+| D-014 | Implementation stack (user asked for fastest path): static SPA (plain HTML/CSS/ES modules, zero npm deps, `web/` → `dist/`) hosted on **Vercel**, content as repo JSON (`content/`), no Google dependency. | accepted (2026-12-31) | Removes the untested Iran–Google dependency (Q-001) and Apps Script quotas; `dist/` is portable to GitHub Pages if Vercel is blocked. Supersedes the hosting parts of D-004 and D-013. |
+| D-015 | Minimal backend = **Cloudflare Worker + D1** (optional at runtime): `POST /api/sessions` re-grades by replaying deterministic selection with `src/engine.js`, stores session + every skill answer in D1, idempotent by `sessionId`, returns an 8-char `report_code`; `GET /api/reports/:code`; `GET /health`. Empty `QUIZ_API_BASE` = local-only report with an explicit "server save off" message. | accepted (2026-12-31) | Free tier, no server; one shared engine keeps client and server scoring identical; replay validation rejects tampered item order. |
+| D-016 | Pilot content: 48 skill items (8 domains × 6, difficulties 1–5) + 16 interest items, all **LLM-drafted, not reviewed** (`status: "draft"`, `author: "llm-draft"`, `reviewer: null`), `config.pilot_mode: true`, `bank_version: "2027.01-pilot1"`; UI shows a pilot warning. | accepted (2026-12-31) | Fastest way to a runnable flow; item review (Q-004) stays a hard gate before claiming validity or turning off pilot mode. |
+| D-017 | CI/CD = GitHub Actions: `ci.yml` (validator + tests + build), `deploy-web.yml` (Vercel, skips with notice when secrets absent), `deploy-worker.yml` (D1 migrate + Worker deploy + `/health` smoke test, skips when secrets absent). | accepted (2026-12-31) | Same pattern as SACE `sace-api`: safe before credentials exist, goes live once repo secrets are added. |
+| D-018 | No npm dependencies; `wrangler@4` and `vercel@latest` invoked via `npx --yes`; GitHub Actions uses Node 24 only. | accepted (2026-12-31) | Avoids lockfile/install weight and a timed-out local install; Node's built-in test runner covers everything. |
+| D-019 | Vercel/Worker deploys wait for explicit user go-ahead and credentials (Cloudflare token/account id absent on this box; GitHub repo not created yet). | accepted (2026-12-31) | Workspace rule: ask before push/deploy; local build + tests + browser E2E are green. |
+
+## Superseded open questions
+
+Q-001 (Google reachability in Iran) and Q-003 (Gmail vs Workspace quota) no longer block the
+chosen stack — see D-014. New deploy question: Q-011 (Vercel + workers.dev reachability from Iran,
+and who owns the Vercel/Cloudflare projects).
+
+| id | Question | Owner | How to close |
+|---|---|---|---|
+| Q-011 | Do Vercel and `*.workers.dev` load from Iran, and can the deploy use Shai's Vercel token + a Cloudflare account? | Shai | Create repo + Vercel project + Cloudflare API token, deploy, test from the target network |
+| Q-012 | Item review: who shortens the 28 flagged correct options (longer than distractors) and reviews all 48 pilot items? | Shai + reviewers | Review pass before turning off `pilot_mode` |
 
 ## Open questions (need a human answer or a test)
 
@@ -33,3 +50,6 @@ Format: one row per decision. Date = 2026-12-31 unless noted. Status: `accepted`
 | Q-008 | If runtime LLM is piloted later, which provider is reachable and allowed? | Shai | Test zceaai from Iran; check terms |
 | Q-009 | Should the report link to a specific roadmap stage or just the roadmap? | Shai + content | Use roadmap link for v1; add stage mapping after reading each roadmap's stage list |
 | Q-010 | Where is the quiz promoted (hub, Telegram, classroom)? | Shai | Not blocking; affects load expectations only |
+
+> Note: the open-questions table above is the original research list. D-014 supersedes Q-001 and
+> Q-003; Q-011 and Q-012 (listed above the table) are the live questions for the current stack.

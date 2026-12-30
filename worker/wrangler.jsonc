@@ -1,0 +1,20 @@
+{
+  "name": "quizz-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "vars": {
+    // Set to the exact web origin in production, e.g. "https://quizz.vercel.app".
+    // "*" works because the API stores no secrets and reports are public by random code.
+    "ALLOWED_ORIGIN": "*"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "quizz-db",
+      // Replace with the id printed by:
+      //   npx wrangler d1 create quizz-db
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+}

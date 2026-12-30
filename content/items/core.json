@@ -1,0 +1,143 @@
+[
+  {
+    "id": "core.git-status",
+    "domain_id": "core",
+    "difficulty": 1,
+    "kind": "mcq",
+    "prompt_fa": "کدام دستور وضعیت فایل‌های ویرایش‌شده و آمادهٔ ثبت در یک مخزن Git را نشان می‌دهد؟",
+    "choices_fa": ["git status", "git log", "git push", "git clone"],
+    "answer_index": 0,
+    "feedback_fa": [
+      "درست است؛ git status فایل‌های تغییرکرده، مرحله‌بندی‌شده و ثبت‌نشده را نشان می‌دهد.",
+      "git log تاریخچهٔ commitها را نشان می‌دهد، نه وضعیت فعلی فایل‌ها.",
+      "git push شاخهٔ محلی را به مخزن دور می‌فرستد.",
+      "git clone یک مخزن را از دور کپی می‌کند."
+    ],
+    "hint_fa": "به دنبال دستوری بگرد که دربارهٔ وضعیت پوشهٔ کاری است، نه تاریخچه یا ارسال.",
+    "explanation_fa": "git status فایل‌های تغییرکرده، مرحله‌بندی‌شده و ثبت‌نشده را نشان می‌دهد و اولین قدم بررسی وضعیت مخزن است.",
+    "source": "draft: CS2023 SE / Git basics",
+    "author": "llm-draft",
+    "status": "draft",
+    "reviewer": null,
+    "reviewed_at": null
+  },
+  {
+    "id": "core.loop-output",
+    "domain_id": "core",
+    "difficulty": 2,
+    "kind": "output_predict",
+    "prompt_fa": "خروجی قطعه‌کد زیر چیست؟",
+    "code": "for (let i = 0; i < 3; i++) {\n  console.log(i);\n}",
+    "choices_fa": ["0، 1، 2", "1، 2، 3", "0، 1، 2، 3", "خطای نحوی"],
+    "answer_index": 0,
+    "feedback_fa": [
+      "درست است؛ حلقه از ۰ شروع می‌کند و تا وقتی i کمتر از ۳ است ادامه دارد: ۰، ۱، ۲.",
+      "شروع از ۱ است، اما مقدار اولیهٔ i صفر است.",
+      "وقتی i به ۳ برسد شرط i < 3 نادرست است و حلقه متوقف می‌شود.",
+      "قطعه‌کد از نظر نحو درست است."
+    ],
+    "hint_fa": "مقدار اولیهٔ i و شرط ادامهٔ حلقه را با دقت بخوان.",
+    "explanation_fa": "i از ۰ شروع می‌شود و شرط i < 3 فقط برای ۰، ۱ و ۲ برقرار است؛ پس سه خط چاپ می‌شود.",
+    "source": "draft: basic control flow",
+    "author": "llm-draft",
+    "status": "draft",
+    "reviewer": null,
+    "reviewed_at": null
+  },
+  {
+    "id": "core.sum-loop",
+    "domain_id": "core",
+    "difficulty": 3,
+    "kind": "output_predict",
+    "prompt_fa": "خروجی قطعه‌کد زیر چیست؟",
+    "code": "function f(n) {\n  let s = 0;\n  for (let i = 1; i <= n; i++) {\n    s += i;\n  }\n  return s;\n}\nconsole.log(f(4));",
+    "choices_fa": ["10", "6", "24", "9"],
+    "answer_index": 0,
+    "feedback_fa": [
+      "درست است؛ جمع اعداد ۱ تا ۴ برابر ۱۰ است.",
+      "۶ جمع ۱ تا ۳ است و به نظر می‌رسد شرط حلقه یک دور زودتر تمام شده.",
+      "۲۴ حاصل‌ضرب ۱ تا ۴ است، نه جمع آن‌ها.",
+      "۹ حاصل جمع نادرست است؛ دوباره ۱+۲+۳+۴ را حساب کن."
+    ],
+    "hint_fa": "حلقه را با مقادیر i = 1، 2، 3، 4 یک‌به‌یک دنبال کن.",
+    "explanation_fa": "حلقه i را از ۱ تا ۴ می‌رود و هر بار i را به s اضافه می‌کند: ۱+۲+۳+۴ = ۱۰.",
+    "source": "draft: loops and accumulation",
+    "author": "llm-draft",
+    "status": "draft",
+    "reviewer": null,
+    "reviewed_at": null
+  },
+  {
+    "id": "core.off-by-one",
+    "domain_id": "core",
+    "difficulty": 3,
+    "kind": "output_predict",
+    "prompt_fa": "خروجی قطعه‌کد زیر چیست؟",
+    "code": "const nums = [1, 2, 3];\nlet sum = 0;\nfor (let i = 1; i <= nums.length; i++) {\n  sum += nums[i];\n}\nconsole.log(sum);",
+    "choices_fa": ["NaN", "6", "5", "undefined"],
+    "answer_index": 0,
+    "feedback_fa": [
+      "درست است؛ در دور آخر i = 3 است و nums[3] وجود ندارد، پس جمع به NaN تبدیل می‌شود.",
+      "۶ فقط وقتی به دست می‌آید که همهٔ عناصر ۱ و ۲ و ۳ جمع شوند، اما حلقه از ایندکس ۱ شروع می‌کند و به ایندکس ۳ هم می‌رود.",
+      "۵ حاصل جمع ۲ و ۳ است، اما حلقه یک دور اضافه هم اجرا می‌شود.",
+      "خود مقدار undefined چاپ نمی‌شود؛ جمع عدد و undefined برابر NaN است و NaN چاپ می‌شود."
+    ],
+    "hint_fa": "مسئلهٔ «یکی کم/زیاد» را در شروع حلقه و شرط پایانش ببین و ایندکس بیرون از آرایه را حساب کن.",
+    "explanation_fa": "حلقه از i = 1 شروع می‌کند (پس عنصر اول جا می‌افتد) و در دور آخر i = nums.length = 3 است که بیرون از آرایه است. جمع ۲ + ۳ + undefined برابر NaN می‌شود.",
+    "source": "draft: off-by-one bugs",
+    "author": "llm-draft",
+    "status": "draft",
+    "reviewer": null,
+    "reviewed_at": null
+  },
+  {
+    "id": "core.closure-counter",
+    "domain_id": "core",
+    "difficulty": 4,
+    "kind": "output_predict",
+    "prompt_fa": "خروجی قطعه‌کد زیر چیست؟",
+    "code": "function makeCounter() {\n  let c = 0;\n  return () => ++c;\n}\nconst a = makeCounter();\nconst b = makeCounter();\na();\na();\nb();\nconsole.log(a() + b());",
+    "choices_fa": ["5", "4", "3", "6"],
+    "answer_index": 0,
+    "feedback_fa": [
+      "درست است؛ a سه بار صدا زده می‌شود و مقدار ۳ را برمی‌گرداند و b دو بار صدا زده می‌شود و ۲ را؛ پس ۳ + ۲ = ۵.",
+      "۴ وقتی به دست می‌آید که شمارندهٔ a و b مشترک باشند؛ اما هر فراخوانی makeCounter متغیر جداگانهٔ خودش را می‌سازد.",
+      "۳ فقط شمارندهٔ a را حساب کرده و فراخوانی b را نادیده گرفته است.",
+      "۶ وقتی به دست می‌آید که یکی از شمارنده‌ها یک بار اضافه شمرده شود؛ تعداد فراخوانی‌ها را دوباره بشمار."
+    ],
+    "hint_fa": "هر بار که makeCounter صدا زده می‌شود یک بستهٔ متغیر جداگانه ساخته می‌شود؛ تعداد فراخوانی a و b را جدا بشمار.",
+    "explanation_fa": "a دو بار در خطوط a() صدا زده شده و بار سوم در console.log مقدار ۳ را می‌دهد. b یک بار در b() و بار دوم در console.log مقدار ۲ را می‌دهد. خروجی ۵ است.",
+    "source": "draft: closures",
+    "author": "llm-draft",
+    "status": "draft",
+    "reviewer": null,
+    "reviewed_at": null
+  },
+  {
+    "id": "core.tautology-test",
+    "domain_id": "core",
+    "difficulty": 5,
+    "kind": "mcq",
+    "prompt_fa": "تستی که برای تابع مالیات نوشته شده این است: expect(tax(100)).toBe(tax(100)). مشکل اصلی این تست چیست؟",
+    "choices_fa": [
+      "تاتولوژی است: هر مقداری را که تابع برگرداند قبول می‌کند و خطا را نمی‌گیرد.",
+      "چون تابع را دو بار صدا می‌زند، خیلی کند است.",
+      "فقط برای ورودی ۱۰۰ کار می‌کند.",
+      "بدون کتابخانهٔ تست نوشته شده است."
+    ],
+    "answer_index": 0,
+    "feedback_fa": [
+      "درست است؛ تست باید خروجی را با مقدار مورد انتظار مستقل مقایسه کند، نه با همان خروجی تابع.",
+      "کندی مشکل اصلی نیست؛ مشکل این است که تست هیچ خطایی را تشخیص نمی‌دهد.",
+      "محدود بودن به یک ورودی یک ضعف است، اما مشکل اصلی این است که برای همان یک ورودی هم انتظار درستی تعریف نشده.",
+      "تست ظاهراً از expect استفاده می‌کند؛ کتابخانه مشکل اصلی نیست."
+    ],
+    "hint_fa": "از خودت بپرس این تست چه چیزی را با چه چیزی مقایسه می‌کند.",
+    "explanation_fa": "اگر تابع هر عددی برگرداند، tax(100) با خودش برابر است و تست سبز می‌شود. تست باید مقدار مورد انتظار مستقل (مثلاً ۹ برای نرخ ۹٪) را بررسی کند.",
+    "source": "draft: software testing oracles",
+    "author": "llm-draft",
+    "status": "draft",
+    "reviewer": null,
+    "reviewed_at": null
+  }
+]

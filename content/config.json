@@ -1,0 +1,14 @@
+{
+  "bank_version": "2027.01-pilot1",
+  "pilot_mode": true,
+  "pilot_warning_fa": "این نسخهٔ آزمایشی است: پرسش‌ها با کمک مدل زبانی نوشته شده‌اند و هنوز بازبینی مستقل انسانی نشده‌اند.",
+  "items_per_domain": 4,
+  "interest_items_per_domain": 2,
+  "extra_measured_domains": 2,
+  "core_domain": "core",
+  "skill_start_difficulty": 2,
+  "interest_scale": [1, 5],
+  "interest_high_threshold": 3.5,
+  "report_text_version": "r1",
+  "llm_coach_enabled": false
+}

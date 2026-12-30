@@ -1,0 +1,151 @@
+[
+  {
+    "id": "data_ai.select",
+    "domain_id": "data_ai",
+    "difficulty": 1,
+    "kind": "mcq",
+    "prompt_fa": "کدام دستور SQL ردیف‌ها را از یک جدول برمی‌گرداند؟",
+    "choices_fa": ["SELECT", "UPDATE", "DELETE", "INSERT"],
+    "answer_index": 0,
+    "feedback_fa": [
+      "درست است؛ SELECT داده را می‌خواند و برمی‌گرداند.",
+      "UPDATE ردیف‌های موجود را تغییر می‌دهد.",
+      "DELETE ردیف‌ها را حذف می‌کند.",
+      "INSERT ردیف جدید اضافه می‌کند."
+    ],
+    "hint_fa": "کدام دستور فقط می‌خواند و چیزی را تغییر نمی‌دهد؟",
+    "explanation_fa": "SELECT برای خواندن داده است؛ بقیهٔ گزینه‌ها داده را تغییر می‌دهند.",
+    "source": "draft: SQL basics",
+    "author": "llm-draft",
+    "status": "draft",
+    "reviewer": null,
+    "reviewed_at": null
+  },
+  {
+    "id": "data_ai.count-where",
+    "domain_id": "data_ai",
+    "difficulty": 2,
+    "kind": "output_predict",
+    "prompt_fa": "در جدول students(id, year) ردیف‌های زیر وجود دارد: (1, 2)، (2, 2)، (3, 3)، (4, 2). خروجی پرس‌وجوی زیر چیست؟",
+    "code": "SELECT COUNT(*) FROM students WHERE year = 2;",
+    "choices_fa": ["3", "4", "2", "0"],
+    "answer_index": 0,
+    "feedback_fa": [
+      "درست است؛ سه ردیف با year = 2 وجود دارد: idهای ۱، ۲ و ۴.",
+      "۴ تعداد کل ردیف‌های جدول است، اما WHERE فقط ردیف‌های year = 2 را می‌شمارد.",
+      "۲ تعداد دانشجویان سال سوم است، نه سال دوم.",
+      "صفر یعنی هیچ ردیفی مطابقت ندارد، اما سه ردیف مطابقت دارند."
+    ],
+    "hint_fa": "اول ردیف‌هایی را که شرط year = 2 دارند جدا کن، بعد بشمار.",
+    "explanation_fa": "سه ردیف شرط year = 2 را دارند؛ COUNT(*) تعداد آن‌ها را ۳ برمی‌گرداند.",
+    "source": "draft: SQL WHERE",
+    "author": "llm-draft",
+    "status": "draft",
+    "reviewer": null,
+    "reviewed_at": null
+  },
+  {
+    "id": "data_ai.join-count",
+    "domain_id": "data_ai",
+    "difficulty": 3,
+    "kind": "output_predict",
+    "prompt_fa": "جدول customers یک ردیف با customer_id = 1 دارد و جدول orders سه ردیف با customer_id = 1 دارد. خروجی پرس‌وجوی زیر چیست؟",
+    "code": "SELECT COUNT(*)\nFROM customers c\nJOIN orders o ON o.customer_id = c.customer_id\nWHERE c.customer_id = 1;",
+    "choices_fa": ["3", "1", "4", "0"],
+    "answer_index": 0,
+    "feedback_fa": [
+      "درست است؛ JOIN هر سفارش را به مشتری وصل می‌کند و سه سفارش سه ردیف خروجی می‌دهد.",
+      "۱ تعداد مشتری است، اما JOIN ردیف مشتری را برای هر سفارش تکرار می‌کند.",
+      "۴ جمع یک مشتری و سه سفارش است؛ JOIN فقط ردیف‌های منطبق را کنار هم می‌گذارد، نه جمعشان.",
+      "۰ وقتی است که customer_id در دو جدول مشترک نباشد، اما هر سه سفارش به مشتری ۱ وصل‌اند."
+    ],
+    "hint_fa": "در JOIN، ردیف مشتری با هر ردیف سفارشِ منطبق جفت می‌شود؛ نتیجه چند ردیف دارد؟",
+    "explanation_fa": "هر سه سفارش با مشتری ۱ جفت می‌شوند، پس خروجی سه ردیف دارد و COUNT(*) برابر ۳ است.",
+    "source": "draft: SQL joins",
+    "author": "llm-draft",
+    "status": "draft",
+    "reviewer": null,
+    "reviewed_at": null
+  },
+  {
+    "id": "data_ai.group-by",
+    "domain_id": "data_ai",
+    "difficulty": 3,
+    "kind": "mcq",
+    "prompt_fa": "کدام پرس‌وجو تعداد دانشجوهای هر سال را درست برمی‌گرداند؟",
+    "choices_fa": [
+      "SELECT year, COUNT(*) FROM students GROUP BY year;",
+      "SELECT year, COUNT(*) FROM students;",
+      "SELECT year FROM students GROUP BY year;",
+      "SELECT year, COUNT(*) FROM students ORDER BY year;"
+    ],
+    "answer_index": 0,
+    "feedback_fa": [
+      "درست است؛ GROUP BY year ردیف‌ها را بر اساس سال گروه می‌کند و COUNT(*) اعضای هر گروه را می‌شمارد.",
+      "بدون GROUP BY، COUNT(*) کل جدول را در یک ردیف می‌شمارد و انتخاب year بدون تجمیع در بیشتر پایگاه‌ها خطا یا نتیجهٔ نامعتبر می‌دهد.",
+      "این پرس‌وجو فقط سال‌های متمایز را برمی‌گرداند، بدون تعداد دانشجوها.",
+      "ORDER BY فقط ترتیب را عوض می‌کند؛ تعداد هر سال را محاسبه نمی‌کند و بدون GROUP BY ستون year با COUNT(*) هم‌نشین نمی‌شود."
+    ],
+    "hint_fa": "برای شمردن «هر گروه» به دستوری نیاز داری که ردیف‌ها را بر اساس سال گروه‌بندی کند.",
+    "explanation_fa": "برای آمار هر گروه از GROUP BY استفاده می‌کنیم؛ SELECT year, COUNT(*) FROM students GROUP BY year; یک ردیف برای هر سال با تعدادش می‌دهد.",
+    "source": "draft: SQL aggregation",
+    "author": "llm-draft",
+    "status": "draft",
+    "reviewer": null,
+    "reviewed_at": null
+  },
+  {
+    "id": "data_ai.overfit",
+    "domain_id": "data_ai",
+    "difficulty": 4,
+    "kind": "mcq",
+    "prompt_fa": "مدلی روی دادهٔ آموزش دقت ۹۸٪ و روی دادهٔ آزمون ۶۵٪ دارد. محتمل‌ترین توضیح چیست؟",
+    "choices_fa": [
+      "بیش‌برازش (overfitting): مدل جزئیات دادهٔ آموزش را حفظ کرده و روی دادهٔ جدید ضعیف است.",
+      "زیربرازش (underfitting): مدل خیلی ساده است و حتی روی آموزش هم خوب کار نمی‌کند.",
+      "دادهٔ آزمون خراب است و باید حذف شود.",
+      "این طبیعی است؛ دقت آموزش همیشه معیار واقعی است."
+    ],
+    "answer_index": 0,
+    "feedback_fa": [
+      "درست است؛ فاصلهٔ زیاد بین عملکرد آموزش و آزمون نشانهٔ بیش‌برازش است.",
+      "در زیربرازش، عملکرد روی آموزش هم پایین است؛ اینجا آموزش ۹۸٪ است.",
+      "دادهٔ آزمون باید جدا و بی‌طرف بماند؛ حذف آن مشکل را پنهان می‌کند، نه حل.",
+      "دقت آموزش خوش‌بینانه است؛ معیار واقعی عملکرد روی داده‌ای است که مدل ندیده."
+    ],
+    "hint_fa": "به فاصلهٔ بین عملکرد روی دادهٔ دیده‌شده و دادهٔ ندیده‌شده فکر کن.",
+    "explanation_fa": "عملکرد عالی روی آموزش و ضعیف روی آزمون نشانهٔ حفظ‌کردن (بیش‌برازش) است؛ راه‌حل‌ها ساده‌تر کردن مدل، دادهٔ بیشتر یا منظم‌سازی است.",
+    "source": "draft: ML evaluation",
+    "author": "llm-draft",
+    "status": "draft",
+    "reviewer": null,
+    "reviewed_at": null
+  },
+  {
+    "id": "data_ai.imbalanced-accuracy",
+    "domain_id": "data_ai",
+    "difficulty": 5,
+    "kind": "mcq",
+    "prompt_fa": "در یک مجموعه‌داده ۹۵٪ نمونه‌ها منفی و ۵٪ مثبت‌اند. مدلی همه‌چیز را منفی پیش‌بینی می‌کند. کدام گزاره درست است؟",
+    "choices_fa": [
+      "دقت (accuracy) ۹۵٪ است اما گمراه‌کننده است؛ باید recall و precision (یا F1) را دید.",
+      "چون دقت ۹۵٪ است، مدل خوبی است.",
+      "دقت ۵۰٪ است و مدل بی‌فایده است.",
+      "مدل مثبت‌ها را خوب تشخیص می‌دهد چون هیچ مثبتی را از دست نمی‌دهد."
+    ],
+    "answer_index": 0,
+    "feedback_fa": [
+      "درست است؛ always-negative در دادهٔ نامتوازن دقت بالا می‌گیرد اما هیچ مثبتی را پیدا نمی‌کند و recall آن صفر است.",
+      "دقت بالا در دادهٔ نامتوازن فریبنده است؛ مدل هیچ نمونهٔ مثبتی را تشخیص نداده است.",
+      "دقت ۹۵٪ است، نه ۵۰٪؛ مشکل اصلی بی‌فایده بودن برای تشخیص مثبت‌ها است.",
+      "این مدل همهٔ مثبت‌ها را از دست می‌دهد، چون همه را منفی می‌گوید."
+    ],
+    "hint_fa": "تصور کن ۱۰۰ نمونه داری: ۹۵ منفی و ۵ مثبت. اگر همه را منفی بگویی، چند پیش‌بینی درست داری؟ چند مثبت را پیدا کردی؟",
+    "explanation_fa": "با پیش‌بینی همه منفی، دقت ۹۵/۱۰۰ می‌شود، اما recall (نرخ تشخیص مثبت‌ها) صفر است. برای دادهٔ نامتوازن به recall، precision و F1 یا PR-AUC نگاه می‌کنیم.",
+    "source": "draft: ML evaluation / imbalanced data",
+    "author": "llm-draft",
+    "status": "draft",
+    "reviewer": null,
+    "reviewed_at": null
+  }
+]

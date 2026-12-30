@@ -1,0 +1,29 @@
+name: ci
+
+# The project has zero npm dependencies; Node 24 runs the tests and the build directly.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Content check and tests
+        run: npm run check
+
+      - name: Build static site
+        run: npm run build

@@ -1,0 +1,17 @@
+{
+  "name": "quizz",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Two-axis (interest + skill) diagnostic quiz for software-engineering students: static web app + Cloudflare Worker API",
+  "scripts": {
+    "check": "node scripts/check-content.mjs && node --test test/*.test.mjs",
+    "test": "node --test test/*.test.mjs",
+    "validate": "node scripts/check-content.mjs",
+    "build": "node scripts/build-web.mjs",
+    "serve": "node scripts/serve.mjs",
+    "dev:worker": "npx --yes wrangler@4 dev --config worker/wrangler.jsonc",
+    "deploy:worker": "npx --yes wrangler@4 deploy --config worker/wrangler.jsonc",
+    "deploy:web": "npx --yes vercel@latest deploy --prod"
+  }
+}
