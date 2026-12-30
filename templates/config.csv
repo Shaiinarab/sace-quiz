@@ -1,0 +1,9 @@
+key,value,notes
+bank_version,2027.01-pilot1,Bump on every published-bank change
+items_per_domain,4,Served skill items per measured domain
+interest_items_per_domain,2,Interest items per domain
+interest_scale_min,1,Lowest liking value
+interest_scale_max,5,Highest liking value
+report_text_version,r1,Bump when report copy changes
+llm_coach_enabled,FALSE,Phase 2 feature flag
+contact_retention,end-of-term,Human-readable retention note

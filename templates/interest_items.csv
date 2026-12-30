@@ -1,0 +1,3 @@
+interest_id,domain_id,prompt_fa,sort_order,active,bank_version
+int-core-1,core,ساختن یک پروژهٔ کوچک را از صفر تا اجرا دوست دارم.,1,TRUE,2027.01-pilot1
+int-systems-1,systems,دوست دارم بفهمم یک درخواست شبکه از لحظهٔ ارسال تا پاسخ چه مسیری طی می‌کند.,1,TRUE,2027.01-pilot1

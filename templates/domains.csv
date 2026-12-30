@@ -1,0 +1,9 @@
+domain_id,label_fa,label_en,description_fa,roadmap_slugs,cs2023_refs,swebok_refs,active,sort_order
+core,برنامه‌نویسی و پایه‌های مهندسی نرم‌افزار,Programming & SE practice,خواندن و اجرای کد، ساختمان داده، گیت، تست و اشکال‌زدایی,software-engineering,"SDF,SE","Construction,Testing,Configuration Management",TRUE,1
+design,طراحی نرم‌افزار، محصول و تعامل,Design product & HCI,نیازها، معماری، تجربهٔ کاربری و تصمیم‌های طراحی,software-engineering,"SE,HCI,SEP","Requirements,Architecture,Design,Quality,Professional Practice",TRUE,2
+algo,الگوریتم‌ها و مبانی نظری,Algorithms & theory,پیچیدگی، الگوریتم، ریاضیات گسسته و منطق,software-engineering;zand-researcher,"AL,MSF,FPL","Computing Foundations,Mathematical Foundations",TRUE,3
+data_ai,داده و هوش مصنوعی,Data & AI,پایگاه داده، خط لولهٔ داده و مبانی یادگیری ماشین,data;ai-roadmap,"DM,AI",,TRUE,4
+systems,سیستم‌ها و زیرساخت,Systems & infrastructure,سیستم عامل، شبکه، لینوکس، ابر و دواپس,linux-roadmap;networking-roadmap;cloud-roadmap,"OS,NC,PDC,SF","Operations,Computing Foundations",TRUE,5
+security,امنیت و حریم خصوصی,Security & privacy,امنیت وب و برنامه، احراز هویت، مبانی رمزنگاری,special-ops-roadmap;ctf-roadmap,SEC,Software Security,TRUE,6
+embedded,سیستم‌های نهفته و رباتیک,Embedded & robotics,کدنویسی سطح پایین، میکروکنترلر، سنسور و اینترنت اشیا,iot-robotics-roadmap;hardware-prototyping-roadmap,SPD,"Construction,Engineering Foundations",TRUE,7
+research,پژوهش، متن‌باز و ارتباطات,Research open source & communication,خواندن مقاله، نوشتن، مستندسازی و همکاری متن‌باز,zand-researcher,SEP,"Professional Practice,Economics",TRUE,8
