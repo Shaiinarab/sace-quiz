@@ -24,17 +24,25 @@ Format: one row per decision. Date = 2026-12-31 unless noted. Status: `accepted`
 | D-017 | CI/CD = GitHub Actions: `ci.yml` (validator + tests + build), `deploy-web.yml` (Vercel, skips with notice when secrets absent), `deploy-worker.yml` (D1 migrate + Worker deploy + `/health` smoke test, skips when secrets absent). | accepted (2026-12-31) | Same pattern as SACE `sace-api`: safe before credentials exist, goes live once repo secrets are added. |
 | D-018 | No npm dependencies; `wrangler@4` and `vercel@latest` invoked via `npx --yes`; GitHub Actions uses Node 24 only. | accepted (2026-12-31) | Avoids lockfile/install weight and a timed-out local install; Node's built-in test runner covers everything. |
 | D-019 | Vercel/Worker deploys wait for explicit user go-ahead and credentials (Cloudflare token/account id absent on this box; GitHub repo not created yet). | accepted (2026-12-31) | Workspace rule: ask before push/deploy; local build + tests + browser E2E are green. |
+| D-020 | Frontend = **GitHub Pages** deployed by **GitHub Actions** (`deploy-pages.yml`). No Vercel, no Cloudflare; old Worker/Vercel files archived in `_archive/cloudflare-vercel/`. | accepted (2027-01-01) | User asked for a GitHub-only, free stack. Supersedes hosting parts of D-014 and D-017. |
+| D-021 | Hub lists the diagnostic + **10 fixed quizzes** (8 domains + `starter` + `challenge`, 68 questions) generated from the bank into `content/quizzes.json`; `npm run quizzes` regenerates; tests fail on drift. | accepted (2027-01-01) | User asked for links to 10 real quizzes; fixed quizzes also give practice and explanations without a backend. |
+| D-022 | Report sharing needs **no backend**: report JSON → base64url in the URL hash (`#r=...`), last-report link in `localStorage`, copy button. API stays optional. | accepted (2027-01-01) | Keeps the site static and reliable; supersedes D-015's mandatory code lookup. |
+| D-023 | Optional backend = zero-dependency **Node HTTP server + JSON-file store** (`server/server.mjs`), same API contract and replay validation as the archived Worker, deployable on altare.gg (4 GB RAM) or any Node host via repository variable `QUIZ_API_BASE`. | accepted (2027-01-01) | User has free compute at altare.gg and wants no Cloudflare/Vercel dependency. Supersedes the Cloudflare Worker part of D-015. |
+| D-024 | Google Forms + Sheets are an **extra channel for the 10 fixed quizzes only**; generator `google/forms-generator.gs` creates graded Forms + link Sheet; links go in `content/quizzes.json.google_forms`. Google access from Iran stays untested (Q-001). | accepted (2027-01-01) | Forms cannot do adaptive selection (D-003) but are a familiar free format. |
+| D-025 | Repo renamed `sace-quiz`; GitHub repo `Shaiinarab/sace-quiz` public, pushed after explicit user instruction "create sace-quiz". | accepted (2027-01-01) | User picked the repo name; workspace rule allows push after explicit ask. |
 
 ## Superseded open questions
 
 Q-001 (Google reachability in Iran) and Q-003 (Gmail vs Workspace quota) no longer block the
-chosen stack — see D-014. New deploy question: Q-011 (Vercel + workers.dev reachability from Iran,
-and who owns the Vercel/Cloudflare projects).
+chosen stack — see D-020/D-024. Q-011 (Vercel/Cloudflare) is closed by D-020 (stack dropped).
+New questions: Q-013 (altare.gg API runtime) and Q-014 (running the Google Forms generator).
 
 | id | Question | Owner | How to close |
 |---|---|---|---|
 | Q-011 | Do Vercel and `*.workers.dev` load from Iran, and can the deploy use Shai's Vercel token + a Cloudflare account? | Shai | Create repo + Vercel project + Cloudflare API token, deploy, test from the target network |
 | Q-012 | Item review: who shortens the 28 flagged correct options (longer than distractors) and reviews all 48 pilot items? | Shai + reviewers | Review pass before turning off `pilot_mode` |
+| Q-013 | altare.gg app runtime: is Node available, which port is exposed, is HTTPS/public URL provided, and is disk persistent for `server/data/`? | Shai | Open the app panel, start `node server/server.mjs`, set `QUIZ_API_BASE` |
+| Q-014 | Who runs `google/forms-generator.gs` once to create the 10 Forms + Sheet and pastes the links? | Shai | Needs a Google account; 5 minutes |
 
 ## Open questions (need a human answer or a test)
 

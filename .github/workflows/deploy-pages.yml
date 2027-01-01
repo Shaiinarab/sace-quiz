@@ -1,0 +1,61 @@
+name: deploy-pages
+
+# Builds the static site and deploys it to GitHub Pages on every push to main.
+# No secrets needed. Pages must use "GitHub Actions" as its source
+# (Settings → Pages → Build and deployment → Source: GitHub Actions; or run:
+#  gh api -X POST repos/Shaiinarab/sace-quiz/pages -f build_type=workflow).
+# Optional repository variable QUIZ_API_BASE bakes the optional API URL into config.js
+# (for example an altare.gg Node server). Empty = local-only reports + shareable link.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Content check and tests
+        run: npm run check
+
+      - name: Build static site
+        run: npm run build
+        env:
+          QUIZ_API_BASE: ${{ vars.QUIZ_API_BASE }}
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

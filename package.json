@@ -1,17 +1,16 @@
 {
-  "name": "quizz",
-  "version": "0.1.0",
+  "name": "sace-quiz",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Two-axis (interest + skill) diagnostic quiz for software-engineering students: static web app + Cloudflare Worker API",
+  "description": "Two-axis (interest + skill) diagnostic and 10 topic quizzes for software-engineering students: static site on GitHub Pages, optional Node API",
   "scripts": {
+    "quizzes": "node scripts/build-quiz-specs.mjs",
     "check": "node scripts/check-content.mjs && node --test test/*.test.mjs",
     "test": "node --test test/*.test.mjs",
     "validate": "node scripts/check-content.mjs",
     "build": "node scripts/build-web.mjs",
     "serve": "node scripts/serve.mjs",
-    "dev:worker": "npx --yes wrangler@4 dev --config worker/wrangler.jsonc",
-    "deploy:worker": "npx --yes wrangler@4 deploy --config worker/wrangler.jsonc",
-    "deploy:web": "npx --yes vercel@latest deploy --prod"
+    "serve:api": "node server/server.mjs"
   }
 }

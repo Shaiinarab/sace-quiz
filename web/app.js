@@ -31,6 +31,8 @@ const state = {
   reportCode: null,
   saving: 'idle',
   saveError: null,
+  shareUrl: null,
+  shared: false,
 };
 
 function newId(prefix) {
@@ -45,6 +47,28 @@ const esc = (s) =>
 const faDigit = (ch) => '۰۱۲۳۴۵۶۷۸۹'[Number(ch)] ?? ch;
 const faNum = (n) => String(n).replace(/\d/g, faDigit);
 const fmtMean = (m) => (m === null || m === undefined ? '—' : faNum(Number(m).toFixed(1)));
+
+/* Report share link (no backend): report JSON, UTF-8, base64url in the URL hash. */
+function encodeReport(report) {
+  const bytes = new TextEncoder().encode(JSON.stringify(report));
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function readSharedReport() {
+  const m = /(?:^#|&)r=([A-Za-z0-9_-]+)/.exec(location.hash || '');
+  if (!m) return null;
+  try {
+    const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+    const bin = atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4));
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    const report = JSON.parse(new TextDecoder().decode(bytes));
+    return report && Array.isArray(report.interest) ? report : null;
+  } catch {
+    return null;
+  }
+}
 
 function domainLabel(id) {
   const d = state.bank.domains.find((x) => x.id === id);
@@ -64,6 +88,14 @@ async function init() {
     state.bank = await res.json();
     if (!state.bank || !state.bank.config || !Array.isArray(state.bank.items)) {
       throw new Error('فایل محتوای کوییز ناقص است.');
+    }
+    const shared = readSharedReport();
+    if (shared) {
+      state.report = shared;
+      state.shared = true;
+      state.saving = 'local';
+      renderReport();
+      return;
     }
     renderIntake();
   } catch (e) {
@@ -153,6 +185,7 @@ function renderIntake() {
     state.reportCode = null;
     state.saving = 'idle';
     state.saveError = null;
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     renderInterest();
   });
   window.scrollTo({ top: 0 });
@@ -368,7 +401,20 @@ function finishSkill() {
     state: state.skill,
     skill,
   });
-  state.saving = cfg.apiBase ? 'idle' : 'disabled';
+  state.saving = cfg.apiBase ? 'idle' : 'local';
+  state.shared = false;
+  if (!cfg.apiBase) {
+    const encoded = encodeReport(state.report);
+    state.shareUrl = `${location.origin}${location.pathname}${location.search}#r=${encoded}`;
+    try {
+      localStorage.setItem('sace-quiz:last-report-url', state.shareUrl);
+    } catch {
+      // storage can be off; the share button still copies location.href
+    }
+    history.replaceState(null, '', `#r=${encoded}`);
+  } else {
+    state.shareUrl = null;
+  }
   renderReport();
   if (cfg.apiBase) submitReport();
 }
@@ -376,6 +422,16 @@ function finishSkill() {
 function saveBoxHtml() {
   if (state.saving === 'disabled') {
     return 'ذخیرهٔ سرور در این نسخه فعال نیست. گزارش را چاپ یا به‌صورت PDF ذخیره کن.';
+  }
+  if (state.saving === 'local') {
+    const prefix = state.shared
+      ? 'این گزارش از روی یک لینک اشتراکی باز شده است. '
+      : 'گزارش در مرورگر تو ذخیره شد و روی سرور فرستاده نشد. ';
+    return `${prefix}برای اشتراک، لینک گزارش را کپی کن.
+      <div class="copy-row">
+        <button type="button" class="btn small" id="copy-share">کپی لینک گزارش</button>
+        <span class="muted" id="copy-status" role="status"></span>
+      </div>`;
   }
   if (state.saving === 'idle' || state.saving === 'saving') {
     return 'در حال ذخیرهٔ گزارش…';
@@ -503,6 +559,7 @@ function reportHtml(r) {
 
     <div class="actions">
       <button type="button" class="btn" id="print-btn">چاپ یا ذخیرهٔ PDF</button>
+      <a class="btn" href="./">همهٔ کوییزها</a>
     </div>
   </section>`;
 }
@@ -512,9 +569,18 @@ function renderReport() {
   window.scrollTo({ top: 0 });
 }
 
-app.addEventListener('click', (e) => {
+app.addEventListener('click', async (e) => {
   if (e.target.closest('#save-retry')) submitReport();
   if (e.target.closest('#print-btn')) window.print();
+  if (e.target.closest('#copy-share')) {
+    const status = document.getElementById('copy-status');
+    try {
+      await navigator.clipboard.writeText(state.shareUrl || location.href);
+      if (status) status.textContent = 'کپی شد.';
+    } catch {
+      if (status) status.textContent = 'کپی نشد؛ لینک را از نوار آدرس مرورگر کپی کن.';
+    }
+  }
 });
 
 init();

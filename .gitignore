@@ -1,7 +1,6 @@
 node_modules/
 dist/
-.vercel/
-.wrangler/
+server/data/
 .env
 .dev.vars
 *.log

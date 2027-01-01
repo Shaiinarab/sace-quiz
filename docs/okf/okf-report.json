@@ -1,0 +1,15 @@
+{
+  "okfVersion": "0.1",
+  "bundle": "okf",
+  "strict": false,
+  "conformant": true,
+  "summary": {
+    "concepts": 6,
+    "errors": 0,
+    "warnings": 0
+  },
+  "errors": [],
+  "warnings": [],
+  "generatedAt": "2027-01-01T19:59:34.211Z",
+  "note": "validator recreated 2026-09-04 (original lost during knowledge-bundles move); links counted via M4 scan"
+}

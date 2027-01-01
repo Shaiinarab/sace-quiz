@@ -1,12 +1,12 @@
-# quizz — software-engineering interest + skill diagnostic
+# sace-quiz — software-engineering interest + skill diagnostic and 10 topic quizzes
 
 A dynamic, low-stakes diagnostic quiz for software-engineering students (undergraduate year 1 →
-master's entry).
+master's entry), plus **10 short topic quizzes** with instant feedback and explanations.
 
-**Status (2026-12-31): working product built, 21/21 tests pass, local browser E2E verified.
-Not yet deployed (no GitHub remote, no Vercel project, no Cloudflare credentials yet).**
-Content is a **pilot bank of 48 LLM-drafted, not-yet-human-reviewed items** (`pilot_mode: true`,
-every item `status: "draft"`, `reviewer: null`); the UI shows the pilot warning.
+**Status (2027-01-01):** built, 23/23 tests pass, static build green, deployed from GitHub
+Actions to GitHub Pages. No Vercel, no Cloudflare, no secrets needed. Content is a **pilot bank
+of 48 LLM-drafted, not-yet-human-reviewed items** (`pilot_mode: true`, every item
+`status: "draft"`, `reviewer: null`); the UI shows the pilot warning.
 
 It answers two separate questions with two separate mechanisms:
 
@@ -18,116 +18,114 @@ It answers two separate questions with two separate mechanisms:
 The output is a two-axis profile (interest × demonstrated skill) plus concrete next steps:
 a SACE roadmap link and one small first project.
 
-## Fast-track implementation (decided 2026-12-31)
+## What is on the site
 
-Earlier research (docs/research, docs/design, docs/plan/mvp-plan.md) assumed Google Forms/Sheets +
-Apps Script. Because Google access from Iran is untested and the user asked for the fastest path,
-the implementation uses:
+| Page | What it does |
+|---|---|
+| `index.html` (hub) | Lists the diagnostic, the 10 quizzes, your last scores, and optional Google Forms links |
+| `diagnostic.html` | Intake → 16 interest items → familiarity → 12 adaptive skill items → report; shareable link |
+| `quiz.html?q=<id>` | One fixed quiz: 1 question at a time, feedback + explanation, score, review, retry |
+
+The 10 fixed quizzes are generated from the bank into `content/quizzes.json`:
+8 domain quizzes (`core`, `design`, `algo`, `data_ai`, `systems`, `security`, `embedded`,
+`research`) plus `starter` and `challenge` (68 questions total). Regenerate with `npm run quizzes`.
+
+## Stack (decided 2027-01-01)
 
 | Piece | Choice | Why |
 |---|---|---|
-| Learner UI | Static single-page app in plain HTML/CSS/ES modules (`web/`), built into `dist/` with one Node script. **Zero npm dependencies.** | No framework/build tool to maintain; deployable to Vercel as-is; portable to GitHub Pages if Vercel is blocked in Iran. |
-| Minimal backend | **Cloudflare Worker + D1** (`worker/`), same pure engine (`src/engine.js`) re-grades every submission server-side. | Free tier, no server to run. Optional at runtime: with no `apiBase` the app computes and shows the report locally and says server saving is off. |
-| Content | JSON in `content/` (8 domains, 16 interest items, 48 skill items), validated by `scripts/check-content.mjs` in CI. | No Google Sheets dependency; versioned in git. |
-| CI/CD | GitHub Actions: `ci.yml` (validate + tests + build), `deploy-web.yml` (Vercel; skips when secrets missing), `deploy-worker.yml` (D1 migrate + Worker deploy + `/health` smoke test; skips when secrets missing). | Works from day one without credentials; goes live when secrets are added. |
+| Frontend | Static SPA in plain HTML/CSS/ES modules (`web/` → `dist/`), **GitHub Pages** via GitHub Actions | Fully free, no Vercel, no Cloudflare, no secrets, no npm deps |
+| Diagnostic engine | Shared pure `src/engine.js` run in the browser | Instant interaction, deterministic, works offline after load |
+| Report saving | **No backend by default**: report encoded in the URL hash (`#r=...`) + `localStorage`; optional Node API (`server/server.mjs`) returns short report codes | Works with zero servers; free compute (e.g. altare.gg) can be added later |
+| Content | JSON in `content/` validated by `scripts/check-content.mjs` in CI | Versioned in git, auditable, no Google dependency |
+| Optional Google channel | `google/forms-generator.gs` creates 10 graded Google Forms + a link Sheet (free) | Forms cannot do adaptive selection, so they mirror the fixed quizzes only |
+| CI/CD | GitHub Actions: `ci.yml` (validate + tests + build), `deploy-pages.yml` (build + Pages deploy) | Green from day one, no credentials |
 
-API surface of the Worker:
+### Optional Node API (for report codes / a pilot)
 
-- `GET /health` → `{ ok, db, bank_version }`
-- `POST /api/sessions` → validates intake/interest/familiarity, replays the deterministic item
-  selection with `replayAnswers` (rejects tampered item order or wrong answer count), stores the
-  session + every skill answer in D1, returns `{ report_code, report }`; idempotent per
-  `sessionId` (repeat returns 200 `deduplicated: true`).
-- `GET /api/reports/:code` → the stored report by its 8-character `report_code`.
+`server/server.mjs` is a zero-dependency Node ≥ 18 HTTP server with a JSON-file store
+(`server/data/sessions.json`):
 
-Reports are anonymous by default; `contact` is optional and never required.
+- `GET /health` → `{ ok, service, bank_version, db }`
+- `POST /api/sessions` → validates, re-grades by replaying `src/engine.js`, stores the session,
+  returns `{ report_code, report }`; idempotent by `sessionId`
+- `GET /api/reports/:code` → stored report by its 8-char code
+
+Run it on any Node host (for example the altare.gg app, 4 GB RAM):
+
+```bash
+PORT=8787 ALLOWED_ORIGIN=https://shaiinarab.github.io node server/server.mjs
+```
+
+Then set the GitHub repo variable `QUIZ_API_BASE=https://<public-api-url>` and re-run
+`deploy-pages`. With no `QUIZ_API_BASE`, the report stays local and shareable by link.
 
 ### Run locally
 
 ```bash
-npm run check     # content validator + 21 tests (engine, content, Worker with a fake D1)
-npm run build     # -> dist/ (config.js contains apiBase from QUIZ_API_BASE, empty by default)
+npm run quizzes   # regenerate content/quizzes.json (only after editing items)
+npm run check     # content validator + 23 tests (engine, content, Node API)
+npm run build     # -> dist/
 npm run serve     # http://127.0.0.1:4173
+npm run serve:api # optional Node API on :8787
 ```
 
-With no `QUIZ_API_BASE`, the report is computed in the browser and the report page says server
-saving is off. With `QUIZ_API_BASE=https://<worker-url>` the report is POSTed and the page shows
-the report code.
+### Deploy
 
-### Deploy (needs credentials + explicit go-ahead)
+- **GitHub Pages**: push to `main`; the `deploy-pages` workflow builds and deploys `dist/`.
+  Pages source must be "GitHub Actions" (one-time:
+  `gh api -X POST repos/Shaiinarab/sace-quiz/pages -f build_type=workflow`).
+  Live URL: `https://shaiinarab.github.io/sace-quiz/`
+- **Google Forms (optional)**: see [`google/README.md`](google/README.md) — one Apps Script run
+  creates the 10 graded forms and a Sheet of links; paste the JSON into `content/quizzes.json`.
+- **Optional API**: see [`docs/plan/fast-plan.md`](docs/plan/fast-plan.md).
 
-1. **GitHub**: create repo `Shaiinarab/quizz` (or `sace-quiz`) and push `main`. CI runs
-   automatically; both deploy workflows skip their deploy step with a notice when secrets are
-   absent.
-2. **Vercel** (static UI): create/import the project (root = repo root; `vercel.json` sets
-   `buildCommand: npm run build`, `outputDirectory: dist`), then add repo secrets
-   `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`. Optional repo variable `QUIZ_API_BASE`
-   is baked into the build.
-3. **Cloudflare Worker** (API): `npx wrangler@4 d1 create quizz-db` → copy the returned
-   `database_id` into `worker/wrangler.jsonc` → `npx wrangler@4 d1 migrations apply quizz-db
-   --remote --config worker/wrangler.jsonc` → add repo secrets `CLOUDFLARE_API_TOKEN`,
-   `CLOUDFLARE_ACCOUNT_ID`; optional repo variable `QUIZ_API_URL` is smoke-tested after deploy.
-   Set `ALLOWED_ORIGIN` in `worker/wrangler.jsonc` `vars` to the Vercel URL instead of `*`.
-4. **Iran access check**: Vercel and `workers.dev` are not verified from the target network.
-   `dist/` is portable — if Vercel is blocked, serve it from GitHub Pages (like `mathquiz`/`hub`)
-   and point `QUIZ_API_BASE` at the Worker.
+## Views on the earlier Google-stack research
 
-Full step list and effort: [`docs/plan/fast-plan.md`](docs/plan/fast-plan.md).
-
-## The one-minute verdict on the earlier Google-stack research
-
-| Your idea | What the evidence says | Decision |
+| Idea | What the evidence says | Decision |
 |---|---|---|
-| Google Forms as the quiz engine | Branching is section-level only, for Multiple choice and Dropdown. No per-question dynamic selection, no score-driven next item. Add-ons cannot change what respondents see. | **Not the adaptive engine.** Use Forms only for optional pre-registration, consent, feedback. |
-| Google Sheets | 20,000,000 cells / 100 MB per file (doubled Sep 2026). Good for a human-edited item bank + answer log. Concurrent writes need `LockService`. | **Superseded for implementation** by repo JSON + D1; remains the reference alternative. |
-| Google Apps Script | Can serve a custom web app (`doGet`/`doPost`, HtmlService) and JSON; 6 min per run, 90 min/day total trigger runtime on consumer accounts, 20,000 URL Fetch calls/day, 30 simultaneous executions per user. | **Superseded for implementation** by static site + Cloudflare Worker. |
-| Embedded LLM | LLM-generated MCQs are useful drafts but flawed often enough to require human review (37% flawed in one CS/medicine study; 15–45% error rates reported in a 2026 review). Gemini API is **not available in Iran** and its terms restrict access to available regions. | **LLM at authoring time, human-reviewed. No runtime LLM in the MVP.** Optional runtime "coach" later, behind a flag, through SACE's own gateway. |
-| A good dynamic quiz for interest + skill | Interest self-reports and ability tests measure different things and can disagree. Mixing them into one score hides useful information. | **Two axes, two methods, one report.** |
+| Google Forms as the adaptive engine | Branching is section-level only; no score-driven next item | **Not the adaptive engine.** Used for the 10 fixed quizzes. |
+| Google Sheets | 20M cells/100 MB; good for a human-edited bank/log | Repo JSON is the source; Forms responses live in Sheets. |
+| Google Apps Script | Web app + quotas (6 min/run, 90 min/day triggers on consumer accounts) | Only for the Forms generator; the API is optional Node. |
+| Embedded LLM | LLM MCQs need human review (flaw rates 15–45%) | LLM at authoring time only; no runtime LLM. |
+| Two axes | Interest and ability measure different things | **Two axes, two methods, one report.** |
 
 ## Read in this order
 
 | Doc | What it answers |
 |---|---|
-| [`docs/plan/fast-plan.md`](docs/plan/fast-plan.md) | The fast-track build plan, status, deploy steps, open items |
-| [`docs/research/01-google-stack-limits.md`](docs/research/01-google-stack-limits.md) | Exact Forms / Sheets / Apps Script limits and what they rule out |
-| [`docs/research/02-quiz-science-interest-and-skill.md`](docs/research/02-quiz-science-interest-and-skill.md) | How to measure interest and skill honestly with a small bank |
-| [`docs/research/03-llm-options-and-risks.md`](docs/research/03-llm-options-and-risks.md) | Where an LLM helps, where it does not, and the Iran/Gemini constraint |
-| [`docs/research/04-prior-art-and-lessons.md`](docs/research/04-prior-art-and-lessons.md) | Lessons from `mathquiz`, the SACE hub pathfinder, and the SE roadmap |
-| [`docs/design/mechanism.md`](docs/design/mechanism.md) | The two-axis mechanism, session flow, scoring, report |
-| [`docs/design/architecture.md`](docs/design/architecture.md) | Earlier MVP architecture (Sheets + Apps Script web app) — superseded by fast-plan |
-| [`docs/design/data-model.md`](docs/design/data-model.md) | Sheet tabs, item schema, response schema, validation rules |
-| [`docs/design/content-blueprint.md`](docs/design/content-blueprint.md) | Domain map vs CS2023 / SWEBOK v4, difficulty ladder, item-writing rules |
-| [`docs/plan/mvp-plan.md`](docs/plan/mvp-plan.md) | Earlier phases, effort estimate, acceptance checks, risks |
-| [`docs/decisions.md`](docs/decisions.md) | Decision log and open questions |
-
-## Prior experience
-
-`mathquiz` — [`../association/courses/mathquiz/`](../association/courses/mathquiz/) — is the
-browser-only adaptive math practice quiz. This repo is **not** a copy of it: different goal
-(diagnostic + interest), different data model (server-side item bank + response log), different
-mechanism (two axes, blueprint coverage, review workflow). Only its honest-reporting wording and
-its structural-validator idea are reused; see
-[`docs/research/04-prior-art-and-lessons.md`](docs/research/04-prior-art-and-lessons.md).
+| [`docs/plan/fast-plan.md`](docs/plan/fast-plan.md) | Current status, deploy steps, next actions |
+| [`docs/design/2027-01-01-github-free-design.md`](docs/design/2027-01-01-github-free-design.md) | Brainstorm: approaches compared, chosen stack |
+| [`docs/bmad/brief.md`](docs/bmad/brief.md) | BMAD brief: problem, users, requirements, risks |
+| [`docs/bmad/architecture.md`](docs/bmad/architecture.md) | BMAD architecture: components, flows, invariants |
+| [`docs/okf/index.md`](docs/okf/index.md) | OKF knowledge bundle (validated) |
+| [`docs/decisions.md`](docs/decisions.md) | Full decision log + open questions |
+| [`docs/design/mechanism.md`](docs/design/mechanism.md) | Two-axis mechanism, scoring, report |
+| [`docs/design/content-blueprint.md`](docs/design/content-blueprint.md) | Domain map vs CS2023 / SWEBOK v4, item rules |
+| [`docs/research/`](docs/research/) | Evidence on Google limits, quiz science, LLM risks, prior art |
 
 ## Repo layout
 
 ```
-web/             SPA: index.html, styles.css, app.js
+web/             hub (index.html, hub.js), diagnostic (diagnostic.html, app.js),
+                 topic quiz (quiz.html, quiz.js), styles.css
 src/             shared pure engine (engine.js) + content loader (bank.js)
-content/         config.json, domains.json, interest-items.json, items/<domain>.json
-scripts/         check-content.mjs, build-web.mjs, serve.mjs
-test/            engine, content, and Worker tests (node --test)
-worker/          Cloudflare Worker (src/index.js), wrangler.jsonc, D1 migration
-.github/workflows/  ci.yml, deploy-web.yml, deploy-worker.yml
-docs/            research, design, plan, decisions
+content/         config, domains, interest items, items/<domain>.json, quizzes.json
+scripts/         check-content.mjs, build-quiz-specs.mjs, build-web.mjs, serve.mjs
+test/            engine, content (incl. quiz drift), Node API tests (node --test)
+server/          optional zero-dependency Node API (server.mjs) + data/
+google/          Apps Script generator for 10 graded Google Forms + README
+.github/workflows/  ci.yml, deploy-pages.yml
+docs/            research, design, plan, bmad, okf, decisions
+_archive/        superseded Cloudflare Worker + Vercel files (reference only)
 templates/       CSV headers (earlier Sheets plan)
-vercel.json      static build config
 ```
 
 ## Honest caveats
 
-- Items are LLM drafts, not human-reviewed; the content validator warns that many correct options
+- Items are LLM drafts, not human-reviewed; the content validator warns that 28 correct options
   are noticeably longer than distractors (a cue that can bias answers). Fix during item review
   before any real pilot claims.
 - Interest axis, skill axis, band, and confidence labels are heuristic, not validated psychometrics.
-- Vercel/Worker reachability from Iran, and the Worker's D1 path in production, are untested here.
+- GitHub Pages and Google Forms reachability from Iran are untested here.
+- The Google Forms generator has not been run yet (needs a Google account).
